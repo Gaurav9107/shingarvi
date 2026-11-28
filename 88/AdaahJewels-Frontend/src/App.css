@@ -1,0 +1,119 @@
+/* App.css — Shingarvi micro-interactions & page-level helpers */
+/* All design-system tokens live in index.css                  */
+
+@layer components {
+
+  /* ── Cart drawer slide-in animation ────────────────────── */
+  @keyframes slide-in-right {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+  }
+  .animate-slide-in {
+    animation: slide-in-right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── Add-to-cart bounce on cart icon ───────────────────── */
+  @keyframes bounce-brand {
+    0%, 100% { transform: scale(1); }
+    30%       { transform: scale(1.35); }
+    60%       { transform: scale(0.88); }
+    80%       { transform: scale(1.12); }
+  }
+  .animate-bounce-brand {
+    animation: bounce-brand 0.5s ease;
+  }
+
+  /* ── Page-level container ───────────────────────────────── */
+  .page-container {
+    @apply container mx-auto px-4 py-8 md:py-12;
+  }
+
+  /* ── Section heading with decorative gold accent ────────── */
+  .section-heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-ink);
+    text-align: center;
+    margin-bottom: 3rem;
+    letter-spacing: 0.02em;
+  }
+  .section-heading::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 1px;
+    background: var(--color-gold-500);
+    margin: 1rem auto 0;
+  }
+
+  /* ── Announcement bar ───────────────────────────────────── */
+  .announcement-bar {
+    background: var(--color-brand-700);
+    color: var(--color-cream-100);
+    padding: 0.5rem 1rem;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── Hero gradient overlay ──────────────────────────────── */
+  .hero-overlay {
+    background: linear-gradient(
+      to right,
+      rgba(84, 28, 44, 0.72) 0%,
+      rgba(84, 28, 44, 0.35) 55%,
+      rgba(0, 0, 0, 0.05) 100%
+    );
+  }
+
+  /* ── Premium section background variants ────────────────── */
+  .section-light    { background-color: var(--color-cream-100); }
+  .section-warm     { background-color: var(--color-cream-200); }
+  .section-dark     { background-color: var(--color-brand-900); color: var(--color-ink-inverted); }
+  .section-gold     { background: linear-gradient(135deg, var(--color-gold-50), var(--color-cream-100)); }
+  .section-beige    { background-color: var(--color-neutral-200); }
+
+  /* ── WhatsApp floating button ───────────────────────────── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 5.5rem;
+    right: 1.25rem;
+    z-index: 999;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
+    transition: all 0.25s ease;
+    text-decoration: none;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);
+  }
+  @media (min-width: 768px) {
+    .whatsapp-float { bottom: 2rem; right: 2rem; }
+  }
+
+  /* ── Luxury gold accent line ───────────────────────────── */
+  .gold-line {
+    display: block;
+    width: 48px;
+    height: 1px;
+    background: var(--color-gold-500);
+    margin: 0.75rem 0;
+  }
+  .gold-line-center {
+    display: block;
+    width: 48px;
+    height: 1px;
+    background: var(--color-gold-500);
+    margin: 0.75rem auto;
+  }
+}
