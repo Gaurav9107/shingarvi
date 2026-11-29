@@ -2,6 +2,9 @@
   "name": "AdaahJewels-Server",
   "version": "1.0.0",
   "description": "Backend for AdaahJewels e-commerce",
+  "engines": {
+    "node": "24.x"
+  },
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
@@ -9,7 +12,7 @@
     "start": "node dist/index.js",
     "seed": "tsx src/seed.ts",
     "migrate-admin": "tsx src/migrateAdminCredentials.ts",
-    "start-worker": "node dist/src/jobs/worker.js"
+    "start-worker": "node dist/jobs/worker.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -34,7 +37,7 @@
     "@types/express": "^4.17.21",
     "@types/jsonwebtoken": "^9.0.5",
     "@types/multer": "^1.4.11",
-    "@types/node": "^20.10.0",
+    "@types/node": "^24.19.4",
     "@types/nodemailer": "^6.4.14",
     "@types/pdfkit": "^0.12.9",
     "tsx": "^4.7.0",
