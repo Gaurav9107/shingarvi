@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Search, Heart, UserRound, Menu, X, LogOut, ChevronDown,
   ShoppingBag, Sparkles, ArrowRight,
@@ -34,7 +34,7 @@ const Header = () => {
   const { getCartCount } = useCart();
   const { user, logoutUser } = useAuthContext();
   const cartCount = getCartCount();
-  
+
   // Keep search bar in sync with the URL ?search= param
   useEffect(() => {
     const urlSearch = searchParams.get('search') || '';
