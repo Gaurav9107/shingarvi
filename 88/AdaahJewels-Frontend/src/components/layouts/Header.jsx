@@ -29,10 +29,17 @@ const Header = () => {
   const desktopSearchRef = useRef(null);
   const mobileSearchRef = useRef(null);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { wishlistItems = [] } = useWishlist();
   const { getCartCount } = useCart();
   const { user, logoutUser } = useAuthContext();
   const cartCount = getCartCount();
+  
+  // Keep search bar in sync with the URL ?search= param
+  useEffect(() => {
+    const urlSearch = searchParams.get('search') || '';
+    setSearchQuery(urlSearch);
+  }, [searchParams]);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 12);
@@ -65,7 +72,6 @@ const Header = () => {
     const query = searchQuery.trim();
     if (!query) return;
     navigate(`/products?search=${encodeURIComponent(query)}`);
-    setSearchQuery('');
     setSearchFocused(false);
     setMobileSearchOpen(false);
     setIsMenuOpen(false);
